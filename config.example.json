@@ -1,0 +1,27 @@
+{
+  "routes": {
+    "login": "#/login",
+    "home": "#/admin/home",
+    "couponList": "#/admin/couponList",
+    "couponRecord": "#/admin/getCouponRecord",
+    "exportList": "#/admin/exportList"
+  },
+  "selectors": {
+    "username": "input[placeholder*="帐号"], input[placeholder*="账号"], input[placeholder*="用户名"], input[type="text"]",
+    "password": "input[type="password"], input[placeholder*="密码"]",
+    "captcha": "input[placeholder*="验证码"]",
+    "loginButtonText": "登录",
+    "couponRecordPage": ".get_coupon_record",
+    "couponRecordSearchButtonText": "搜索",
+    "couponRecordResetButtonText": "重置",
+    "couponRecordBatchRemindButtonText": "批量提醒",
+    "couponRecordExportButtonText": "导出"
+  },
+  "uniqueKeyFields": ["user_id", "phone", "coupon_id"],
+  "fallbackUniqueKeyFields": ["userId", "couponName", "expireDate"],
+  "retryTimes": 3,
+  "safety": {
+    "realBatchRemindRequiresExplicitConfirm": true,
+    "defaultMode": "dry-run"
+  }
+}

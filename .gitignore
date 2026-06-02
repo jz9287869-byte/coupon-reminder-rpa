@@ -1,0 +1,11 @@
+node_modules/
+.env
+data/exports/
+data/cleaned/
+state/
+logs/
+*.log
+.DS_Store
+.rpa-browser-profile/
+artifacts/
+*.zip

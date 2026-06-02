@@ -1,0 +1,24 @@
+{
+  "name": "coupon-reminder-rpa",
+  "version": "0.1.0",
+  "description": "本地优惠券提醒自动化：导出、清洗、未使用筛选、每日限量提醒、状态续跑",
+  "private": true,
+  "scripts": {
+    "install:browsers": "playwright install chromium",
+    "start": "node src/index.js run",
+    "dry-run": "node src/index.js dry-run --source sample_data/coupons.json",
+    "self-check": "node src/index.js self-check",
+    "scan:secrets": "node scripts/scan-secrets.js",
+    "reset:demo": "rm -rf state logs data/cleaned && mkdir -p state logs data/cleaned data/exports",
+    "package:release": "bash scripts/package-release.sh",
+    "backend:verify": "node scripts/run-coupon-reminder.js",
+    "backend:real": "ENABLE_REAL_REMIND=true node scripts/run-coupon-reminder.js --real",
+    "backend:real:50": "DAILY_LIMIT=50 SEND_CHUNK_SIZE=10 ENABLE_REAL_REMIND=true node scripts/run-coupon-reminder.js --real"
+  },
+  "dependencies": {
+    "@playwright/test": "^1.52.0",
+    "dotenv": "^16.4.7",
+    "yargs": "^17.7.2"
+  },
+  "devDependencies": {}
+}
